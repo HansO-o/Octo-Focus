@@ -1,0 +1,24 @@
+{
+  "name": "octo-focus-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A calm focus timer, task list, and AI focus coach for Cloudflare Pages.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "types": "wrangler types",
+    "syntax": "node --check public/app.js && node --check 'functions/[[path]].js'",
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "wrangler pages functions build functions --outdir .wrangler/functions-build --project-directory . --build-output-directory public",
+    "check": "npm run syntax && npm run typecheck && npm run build",
+    "deploy": "npm run check && wrangler pages deploy public --project-name octo-focus-app --branch main"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.2",
+    "wrangler": "^4.127.1"
+  }
+}

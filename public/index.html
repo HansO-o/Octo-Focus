@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#24483b" />
+    <meta
+      name="description"
+      content="专注间：安静的番茄钟、任务列表和 AI 专注教练。"
+    />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'self'"
+    />
+    <title>专注间 · 把注意力留给此刻</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="topbar">
+      <div class="brand" aria-label="专注间首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>
+          <strong>专注间</strong>
+          <small>FOCUS SPACE</small>
+        </span>
+      </div>
+      <div class="topbar-meta">
+        <span id="todayLabel"></span>
+        <button
+          class="quiet-button sound-toggle"
+          id="soundToggle"
+          type="button"
+          aria-pressed="true"
+          title="切换完成提示音"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M11 5 6.8 8.5H3.5v7h3.3L11 19V5Z" />
+            <path class="sound-wave" d="M15 9a4.5 4.5 0 0 1 0 6M17.8 6.5a8 8 0 0 1 0 11" />
+          </svg>
+          <span>提示音</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-shell" id="main">
+      <section class="focus-column" aria-labelledby="focus-heading">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">ONE THING AT A TIME</p>
+            <h1 id="focus-heading">把注意力留给此刻。</h1>
+          </div>
+          <div class="today-summary" aria-label="今日专注统计">
+            <div><strong id="sessionCount">0</strong><span>轮专注</span></div>
+            <div><strong id="minuteCount">0</strong><span>分钟</span></div>
+          </div>
+        </div>
+
+        <section class="timer-card" aria-label="专注计时器">
+          <div class="mode-tabs" id="modeTabs" role="group" aria-label="计时模式">
+            <button type="button" data-mode="focus">专注</button>
+            <button type="button" data-mode="short-break">短休息</button>
+            <button type="button" data-mode="long-break">长休息</button>
+          </div>
+
+          <div class="timer-stage">
+            <div class="timer-dial" id="timerDial" role="timer" aria-label="剩余时间">
+              <div class="timer-dial-inner">
+                <span class="timer-mode" id="timerMode">专注时间</span>
+                <strong id="timerText">25:00</strong>
+                <span class="timer-round" id="timerRound">第 1 / 4 轮</span>
+              </div>
+            </div>
+            <div class="timer-context">
+              <span>正在专注</span>
+              <strong id="activeTaskLabel">先选择一件最重要的小事</strong>
+            </div>
+          </div>
+
+          <div class="timer-actions">
+            <button class="secondary-button icon-button" id="resetButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 8V4m0 0h4M4 4l3.2 3.2A7 7 0 1 1 5 14" />
+              </svg>
+              重置
+            </button>
+            <button class="primary-button start-button" id="startButton" type="button">
+              <span class="play-icon" aria-hidden="true"></span>
+              <span id="startButtonLabel">开始专注</span>
+            </button>
+            <button class="secondary-button icon-button" id="skipButton" type="button">
+              跳过
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 6 8 6-8 6V6Zm9 0h2v12h-2V6Z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="duration-section">
+            <span>本轮时长</span>
+            <div class="duration-options" id="durationOptions" aria-label="选择时长"></div>
+          </div>
+        </section>
+
+        <section class="tasks-card" aria-labelledby="tasks-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">TODAY</p>
+              <h2 id="tasks-heading">今天要完成什么？</h2>
+            </div>
+            <span class="task-progress"><strong id="completedTaskCount">0</strong> 已完成</span>
+          </div>
+
+          <form class="task-form" id="taskForm">
+            <label class="sr-only" for="taskInput">添加任务</label>
+            <input
+              id="taskInput"
+              name="task"
+              type="text"
+              maxlength="160"
+              autocomplete="off"
+              placeholder="写下一件具体、可完成的事…"
+              required
+            />
+            <button type="submit" aria-label="添加任务">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            </button>
+          </form>
+
+          <ul class="task-list" id="taskList"></ul>
+          <div class="empty-state" id="taskEmpty">
+            <span aria-hidden="true">✓</span>
+            <p>列表还是空的。写下一件事，让开始变得简单。</p>
+          </div>
+        </section>
+      </section>
+
+      <aside class="coach-card" aria-labelledby="coach-heading">
+        <header class="coach-header">
+          <div class="coach-identity">
+            <div class="coach-avatar" aria-hidden="true">
+              <span></span>
+            </div>
+            <div>
+              <div class="coach-title-row">
+                <h2 id="coach-heading">专注教练</h2>
+                <span class="online-dot">在线</span>
+              </div>
+              <p>陪你拆小下一步，找回节奏</p>
+            </div>
+          </div>
+          <button class="quiet-button clear-chat" id="clearChat" type="button">新对话</button>
+        </header>
+
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
+
+        <div class="coach-bottom">
+          <div class="quick-prompts" aria-label="快捷问题">
+            <button type="button" data-prompt="我迟迟开始不了，帮我把当前任务拆成一个 15 分钟的小步骤。">帮我开始</button>
+            <button type="button" data-prompt="我刚刚分心了，帮我用最简单的方式回到当前任务。">拉回注意力</button>
+            <button type="button" data-prompt="帮我复盘刚才这一轮专注，并决定下一轮做什么。">复盘这一轮</button>
+          </div>
+
+          <form class="chat-form" id="chatForm">
+            <label class="sr-only" for="chatInput">给专注教练发消息</label>
+            <textarea
+              id="chatInput"
+              rows="1"
+              maxlength="4000"
+              placeholder="告诉教练你卡在哪里…"
+              required
+            ></textarea>
+            <button id="sendButton" type="submit" aria-label="发送消息">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m4 4 17 8-17 8 3-8-3-8Zm3 8h14" />
+              </svg>
+            </button>
+          </form>
+          <p class="chat-note">对话历史保存在此浏览器；发送时会提交当前多轮对话以生成回复。</p>
+        </div>
+      </aside>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
